@@ -1,17 +1,18 @@
-# NEET Mentor AI
+# Future NEET AI Academy
 
-A GitHub Pages front end for a conversational NEET UG tutor covering Biology, Physics and Chemistry.
+A free, public GitHub Pages learning platform with a conversational NEET UG AI tutor for Biology, Physics and Chemistry.
 
-## Live site
+## Open the academy
 https://patelbharat1063-spec.github.io/Future-NEET-AI-Academy/
 
-## AI connection
-GitHub Pages hosts the static interface. It does not run a language model. To enable answers, deploy the Cloudflare Workers AI gateway in `cloudflare-ai/` and set the worker URL in `ai-agent-config.js`. The worker uses the Workers AI binding and the `@cf/meta/llama-3.1-8b-instruct` model. Free quotas and availability are controlled by Cloudflare and are not unlimited.
+## AI service
+The website connects to a Cloudflare Worker at `https://future-neet-ai.future-neet-ai-academy.workers.dev`, using a Workers AI binding and the multilingual `@cf/zai-org/glm-4.7-flash` model. No OpenAI API key, paid API, or Supabase is used. Cloudflare's free usage is quota-limited and capacity is not guaranteed; it is not unlimited.
 
-## Configure
-1. Open `cloudflare-ai/README.md` and follow its deployment instructions.
-2. Set `ALLOWED_ORIGIN` to `https://patelbharat1063-spec.github.io`.
-3. Copy the deployed worker URL into `window.NEET_AI_CONFIG.endpoint` in `ai-agent-config.js`.
-4. Commit the change. GitHub Pages will publish the updated site.
+## Project scope
+The academy roadmap includes an AI tutor, NCERT-aligned Biology/Physics/Chemistry learning, Class 11/Class 12/Dropper pathways, lesson and lecture modules, Smart Board, MCQ practice, tests, study plans and progress tools. Features are added in stages; do not assume every roadmap module is already live.
 
-The chat UI keeps conversation context in the current browser session only. Do not enter personal or sensitive information. This project does not provide a private student database or guarantee answer accuracy; verify learning material against current NCERT and official NTA sources.
+## Deployment
+The frontend is hosted on GitHub Pages. The AI gateway source and Wrangler configuration are in `cloudflare-ai/`. The deployed Worker uses an AI binding and permits requests only from the GitHub Pages origin. Do not commit account credentials or secrets.
+
+## Accuracy and privacy
+AI answers can be wrong. Verify Biology against NCERT and check calculations and current exam information independently. Do not enter confidential or sensitive student information. The chat does not provide a secure student database.
