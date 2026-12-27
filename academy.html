@@ -86,7 +86,7 @@ function renderQuestion(){let q=quiz.items[quiz.index];if(!q){$("#quizArea").inn
 function answer(i){if(quiz.locked)return;quiz.locked=true;let q=quiz.items[quiz.index],ok=i===q.a;if(ok)quiz.score++;state.attempts++;if(ok)state.correct++;save();document.querySelectorAll("[data-opt]").forEach(b=>{b.disabled=true;let n=+b.dataset.opt;if(n===q.a)b.style.borderColor="#69e5d0";else if(n===i)b.style.borderColor="#e58b8b"});$("#feedback").innerHTML='<div class="feedback"><b>'+(ok?'Correct!':'Not quite.')+'</b><p>'+esc(q.e)+'</p><button class="btn" id="nextQ">'+(quiz.index===quiz.items.length-1?'See result':'Next question')+'</button></div>';$("#nextQ").onclick=()=>{quiz.index++;renderQuestion();totals()}}
 function beginTimedTest(){
  clearInterval(testTimer);let subject=$("#testSubject").value;
- let items=subject==="All subjects"?["Biology","Physics","Chemistry"].flatMap(s=>questions[s].map(q=>({...q,subject:s}))):questions[subject].map(q=>({...q,subject}));
+ let items=subject==="All subjects"?["Biology","Physics","Chemistry"].flatMap(s=>chapterQuestions.filter(q=>q.subject===s).concat(questions[s].map(q=>({...q,chapter:"Mixed starter"}))).map(q=>({...q,subject:s}))):chapterQuestions.filter(q=>q.subject===subject).concat(questions[subject].map(q=>({...q,chapter:"Mixed starter"}))).map(q=>({...q,subject}));
  testRun={items,answers:Array(items.length).fill(null),index:0,seconds:Number($("#testDuration").value)*60,active:true};$("#testState").textContent="In progress";renderTestQuestion();updateTestStats();
  testTimer=setInterval(()=>{if(!testRun||!testRun.active){clearInterval(testTimer);return}testRun.seconds--;updateTestStats();if(testRun.seconds<=0)submitTimedTest(true)},1000);
 }
