@@ -47,6 +47,14 @@ loadBtn.onclick=async()=>{if(engine)return;loadBtn.disabled=true;statusEl.textCo
  }catch(e){statusEl.textContent='Could not load free on-device AI: '+(e?.message||String(e))+' No payment is required. Your device/browser may not support this model.';loadBtn.disabled=false}};
 form.onsubmit=async(e)=>{e.preventDefault();const q=input.value.trim();if(!q||!engine)return;input.value='';add(q,'user');sendBtn.disabled=true;const reply=add('Thinking…','assistant');const subject=document.querySelector('#subject').value,language=document.querySelector('#language').value;
  const system='You are a careful NEET entrance-exam tutor. Subject focus: '+subject+'. Reply in '+language+'. Teach step by step at Class 11-12 level, use clear headings and examples, align with NCERT where applicable, and explain why options are right or wrong. Do not invent NCERT quotations or claim certainty when unsure. For medical or scientific facts, encourage checking the current NCERT syllabus. When asked for MCQs, provide four options and explain the answer.';
- try{history.push({role:'user',content:q});const messages=[{role:'system',content:system},...history.slice(-10)];const res=await engine.chat.completions.create({messages,temperature:0.5,max_tokens:700});const answer=res.choices?.[0]?.message?.content||'I could not generate an answer.';reply.textContent=answer;history.push({role:'assistant',content:answer});}catch(err){reply.textContent='Generation error: '+(err?.message||String(err));}finally{sendBtn.disabled=false;input.focus()}};
+ try{history.push({role:'user',content:q});const messages=[{role:'system',content:system},...history.slice(-10)];const res=await engine.chat.completions.create({messages,temperature:0.5,max_tokens:700});const answer=res.choices?.[0]?.message?.content||'I could not generate an answer.';reply.textContent=answer;history.push({role:'assistant',content:answer});}catch(err){
+ const detail=err?.message||String(err);
+ const gpuLost=/GPUBuffer|external Instance|device lost|device.*lost|WebGPU|mapAsync/i.test(detail);
+ reply.textContent=gpuLost
+ ? 'The browser GPU session stopped during generation. Your question was not answered. Reload this page and try again; if it repeats, this phone/browser may not have enough compatible GPU memory. You can still use the Academy lessons and voice classrooms.'
+ : 'Generation failed: '+detail+' Please try again. If the problem continues, reload this page.';
+ history.pop();
+ if(gpuLost){engine=null;sendBtn.disabled=true;statusEl.textContent='GPU session ended. Reload the page to start a fresh session.';loadBtn.disabled=false;loadBtn.textContent='Reload page to retry';loadBtn.onclick=()=>location.reload();}
+ }finally{if(engine)sendBtn.disabled=false;input.focus()}};
 document.querySelector('#clear').onclick=()=>{history=[];chat.replaceChildren();add('Chat cleared. Ask a new NEET question.','system')};
 </script></body></html>
