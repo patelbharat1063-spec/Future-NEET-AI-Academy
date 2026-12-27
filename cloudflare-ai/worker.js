@@ -1,6 +1,6 @@
 // Future NEET AI Academy — Cloudflare Workers AI gateway
 const PRIMARY_MODEL = "@cf/zai-org/glm-4.7-flash";
-const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const FALLBACK_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_ORIGIN = "https://patelbharat1063-spec.github.io";
 
 const cors = () => ({
@@ -69,7 +69,7 @@ export default {
     const errors = [];
     for (const model of [PRIMARY_MODEL, FALLBACK_MODEL]) {
       try {
-        const result = await env.AI.run(model, { messages, max_tokens: 1200, temperature: 0.35 });
+        const result = await env.AI.run(model, model === PRIMARY_MODEL ? { messages, max_tokens: 1600, temperature: 0.35, chat_template_kwargs: { enable_thinking: false, clear_thinking: true } } : { messages, max_tokens: 1600, temperature: 0.35 });
         const reply = extractText(result);
         if (reply) return json({ reply, model });
         errors.push(model + ": empty/unrecognised output " + JSON.stringify(result).slice(0, 300));
