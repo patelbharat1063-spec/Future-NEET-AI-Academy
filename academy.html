@@ -35,7 +35,7 @@
 <div class="tag">Exam simulation · beta</div><h2>Grand NEET Mock</h2>
 <p class="muted">A 90-question mixed-subject simulation built from the expanded starter bank: 30 Biology, 30 Physics and 30 Chemistry questions. It is a staged practice exam, not yet the full 180-question paper.</p>
 <div class="notice">Question bank availability: this mock selects 30 distinct available questions per subject. It does not repeat questions within one attempt. The full-length exam will be enabled after the bank contains at least 90 distinct Biology questions and 45 each in Physics and Chemistry.</div>
-<div class="row"><label>Duration<br><select class="field" id="mockDuration"><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label><button class="btn" id="startMock">Start 90-question mock</button><button class="btn secondary" id="submitMock" disabled>Submit exam</button></div>
+<div class="row"><label>Duration<br><select class="field" id="mockDuration"><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90" selected>90 minutes</option></select></label><button class="btn" id="startMock">Start 90-question mock</button><button class="btn secondary" id="submitMock" disabled>Submit exam</button></div>
 <div class="stats"><div class="stat"><b id="mockClock">90:00</b><span>Time remaining</span></div><div class="stat"><b id="mockAnswered">0/90</b><span>Answered</span></div><div class="stat"><b id="mockMarked">0</b><span>Marked for review</span></div><div class="stat"><b id="mockStatus">Not started</b><span>Status</span></div></div>
 <div id="mockArea" class="topic"><p class="muted">Start the mock when ready. Your answers stay in this browser during the attempt.</p></div>
 <div id="mockPalette" class="topic" style="display:none"><h3>Question palette</h3><div id="mockPaletteButtons" class="row" style="justify-content:flex-start"></div><p class="muted">Green = answered · Amber = marked for review · Grey = not answered.</p></div>
@@ -204,7 +204,7 @@ function makeMockPool(){
 }
 function startMock(){
  clearInterval(mockTimer);const pools=makeMockPool();
- if(pools.some(p=>p.length<30)){ $("#mockArea").innerHTML='<div class="empty">The question bank does not yet contain 15 distinct questions in every subject. Add more questions before starting.</div>';return}
+ if(pools.some(p=>p.length<30)){ $("#mockArea").innerHTML='<div class="empty">The question bank does not yet contain 30 distinct questions in every subject. Add more questions before starting.</div>';return}
  const items=pools.flatMap((p)=>{const a=p.slice().sort(()=>Math.random()-.5);return a.slice(0,30)}).sort((a,b)=>["Biology","Physics","Chemistry"].indexOf(a.subject)-["Biology","Physics","Chemistry"].indexOf(b.subject));
  mockRun={items,answers:Array(90).fill(null),marked:Array(90).fill(false),index:0,seconds:Number($("#mockDuration").value)*60,active:true};
  $("#mockStatus").textContent="In progress";$("#submitMock").disabled=false;$("#mockPalette").style.display="block";renderMockQuestion();updateMockStats();
@@ -231,7 +231,7 @@ function submitMockExam(auto=false){
  mockRun.items.forEach((q,i)=>{let a=mockRun.answers[i],b=by[q.subject];if(a===null){unanswered++;b.u++}else if(a===q.a){correct++;b.c++}else{wrong++;b.w++}});
  const score=correct*4-wrong,attempted=correct+wrong,spent=Number($("#mockDuration").value)*60-mockRun.seconds;
  state.attempts+=attempted;state.correct+=correct;state.testResults=state.testResults||[];
- state.testResults.push({date:new Date().toISOString(),subject:"Grand Mock",chapter:"45-question simulation",correct,wrong,unanswered,score,total:360});
+ state.testResults.push({date:new Date().toISOString(),subject:"Grand Mock",chapter:"90-question simulation",correct,wrong,unanswered,score,total:360});
  state.mockResults=state.mockResults||[];state.mockResults.push({date:new Date().toISOString(),score,correct,wrong,unanswered,seconds:spent,by});save();totals();
  $("#mockStatus").textContent="Submitted";$("#submitMock").disabled=true;$("#mockPalette").style.display="none";
  $("#mockArea").innerHTML='<h3>'+(auto?"Time expired — ":"")+'Mock result</h3><div class="stats"><div class="stat"><b>'+score+'/180</b><span>NEET-style score</span></div><div class="stat"><b>'+correct+'</b><span>Correct</span></div><div class="stat"><b>'+wrong+'</b><span>Incorrect</span></div><div class="stat"><b>'+unanswered+'</b><span>Unanswered</span></div></div><p class="muted">Attempted accuracy: '+(attempted?Math.round(correct/attempted*100):0)+'% · Time used: '+Math.floor(spent/60)+'m '+(spent%60)+'s. This score is for a 90-question starter simulation only; it must not be compared directly with a full NEET score.</p><h3>Subject analysis</h3>'+Object.entries(by).map(([s,v])=>'<div class="item"><b>'+s+'</b><span class="meta">'+v.c+' correct · '+v.w+' wrong · '+v.u+' blank · score '+(v.c*4-v.w)+'</span></div>').join("")+'<h3>Answer review</h3>'+mockRun.items.map((q,i)=>'<div class="topic"><b>Q'+(i+1)+' · '+esc(q.subject)+': '+esc(q.q)+'</b><p>Your answer: '+(mockRun.answers[i]===null?"Not answered":esc(q.o[mockRun.answers[i]]))+'</p><p>Correct answer: '+esc(q.o[q.a])+'</p><p class="muted">'+esc(q.e)+'</p></div>').join("")+'<button class="btn" id="mockAgain">Start another mock</button>';
