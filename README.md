@@ -9,13 +9,13 @@ https://patelbharat1063-spec.github.io/Future-NEET-AI-Academy/
 - Conversational AI tutor
 - Structured written classroom lecture scripts
 - Exam-oriented revision notes
-- Labelled diagram specifications and process-flow descriptions
+- Mermaid diagrams rendered visually in the chat when a valid diagram block is returned
 - Scene-by-scene animation storyboards
 - NEET-style MCQ sets with explanations
 - Practice mock tests with answer keys
 - Personalised study plans
 
-The diagram and animation modes currently generate specifications/storyboards as text. They do not yet render image files or playable videos. Actual media generation requires a separate compatible generation service and may have separate quotas.
+Diagram mode now renders Mermaid flowcharts/concept maps visually when the AI returns valid Mermaid syntax. Lecture scripts and revision notes are generated as text. Animation mode still creates a written storyboard, not a playable animation or video. Actual image/video generation requires a separate compatible service and may have separate quotas.
 
 ## AI service
 The website connects to a Cloudflare Worker at `https://future-neet-ai.future-neet-ai-academy.workers.dev`, using a Workers AI binding. Cloudflare free usage is quota-limited and capacity is not guaranteed; it is not unlimited. No OpenAI API key or Supabase is used by this project.
