@@ -1,0 +1,12 @@
+name = "future-neet-ai"
+main = "worker.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[vars]
+# Set this to the exact GitHub Pages origin after deployment.
+# Example: https://patelbharat1063-spec.github.io
+ALLOWED_ORIGIN = "https://patelbharat1063-spec.github.io"
