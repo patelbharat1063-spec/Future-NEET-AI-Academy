@@ -1,0 +1,122 @@
+{
+  "title": "Human Reproduction",
+  "subject": "Biology",
+  "class": "12",
+  "exam": "NEET",
+  "version": 1,
+  "note": "Original practice questions for learning. Verify syllabus alignment before formal examination use.",
+  "questions": [
+    {
+      "id": "HR001",
+      "topic": "Male reproductive system",
+      "difficulty": "easy",
+      "question": "Which cells in the testes are the principal source of testosterone?",
+      "options": [
+        "Sertoli cells",
+        "Leydig cells",
+        "Spermatogonia",
+        "Primary spermatocytes"
+      ],
+      "answer_index": 1,
+      "explanation": "Leydig (interstitial) cells produce androgens, principally testosterone."
+    },
+    {
+      "id": "HR002",
+      "topic": "Male reproductive system",
+      "difficulty": "easy",
+      "question": "Spermiogenesis refers to:",
+      "options": [
+        "Formation of spermatocytes from spermatogonia",
+        "Meiosis of primary spermatocytes",
+        "Differentiation of spermatids into spermatozoa",
+        "Release of spermatozoa from Sertoli cells"
+      ],
+      "answer_index": 2,
+      "explanation": "Spermiogenesis is the differentiation of spermatids into spermatozoa. Their release from Sertoli cells is spermiation."
+    },
+    {
+      "id": "HR003",
+      "topic": "Female reproductive system",
+      "difficulty": "easy",
+      "question": "The usual site of fertilisation in humans is the:",
+      "options": [
+        "Vagina",
+        "Uterine cavity",
+        "Ampullary–isthmic region of the oviduct",
+        "Cervical canal"
+      ],
+      "answer_index": 2,
+      "explanation": "Fertilisation usually occurs at the ampullary–isthmic junction/region of the oviduct."
+    },
+    {
+      "id": "HR004",
+      "topic": "Menstrual cycle",
+      "difficulty": "medium",
+      "question": "The hormone surge most directly associated with ovulation is the surge of:",
+      "options": [
+        "Prolactin",
+        "LH",
+        "Progesterone",
+        "Oxytocin"
+      ],
+      "answer_index": 1,
+      "explanation": "A surge in luteinising hormone (LH) triggers ovulation."
+    },
+    {
+      "id": "HR005",
+      "topic": "Oogenesis",
+      "difficulty": "medium",
+      "question": "The secondary oocyte at ovulation is normally arrested in:",
+      "options": [
+        "Prophase I",
+        "Metaphase I",
+        "Prophase II",
+        "Metaphase II"
+      ],
+      "answer_index": 3,
+      "explanation": "The ovulated secondary oocyte remains arrested at metaphase II; meiosis II is completed in association with fertilisation."
+    },
+    {
+      "id": "HR006",
+      "topic": "Early development",
+      "difficulty": "easy",
+      "question": "Implantation refers to:",
+      "options": [
+        "Release of the oocyte from the ovary",
+        "Embedding of the blastocyst in the endometrium",
+        "Fusion of sperm and oocyte",
+        "Formation of sperm in seminiferous tubules"
+      ],
+      "answer_index": 1,
+      "explanation": "Implantation is the embedding of the blastocyst in the uterine endometrium."
+    },
+    {
+      "id": "HR007",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "One primary spermatocyte normally produces how many haploid spermatids after meiosis?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer_index": 3,
+      "explanation": "Meiosis I and II produce four haploid spermatids from one primary spermatocyte."
+    },
+    {
+      "id": "HR008",
+      "topic": "Menstrual cycle",
+      "difficulty": "medium",
+      "question": "Which structure secretes progesterone during the luteal phase?",
+      "options": [
+        "Graafian follicle before ovulation",
+        "Corpus luteum",
+        "Seminiferous tubule",
+        "Anterior pituitary"
+      ],
+      "answer_index": 1,
+      "explanation": "The corpus luteum forms after ovulation and secretes progesterone, supporting the endometrium."
+    }
+  ]
+}
