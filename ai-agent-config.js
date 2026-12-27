@@ -1,6 +1,4 @@
-// Set this to your deployed Cloudflare Worker URL, for example:
-// https://future-neet-ai.<your-account>.workers.dev
-// Keep this file free of API keys and secrets.
+// Public endpoint only; never place API keys or secrets in this file.
 window.NEET_AI_CONFIG = {
-  endpoint: ""
+  endpoint: "https://future-neet-ai.future-neet-ai-academy.workers.dev"
 };
