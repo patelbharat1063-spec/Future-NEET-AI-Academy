@@ -1,18 +1,29 @@
 # Future NEET AI Academy
 
-A free, public GitHub Pages learning platform with a conversational NEET UG AI tutor for Biology, Physics and Chemistry.
+A GitHub Pages NEET learning workspace with an AI tutor and on-demand generation modes for Biology, Physics, Chemistry and full-NEET preparation.
 
 ## Open the academy
 https://patelbharat1063-spec.github.io/Future-NEET-AI-Academy/
 
+## Available generation modes
+- Conversational AI tutor
+- Structured written classroom lecture scripts
+- Exam-oriented revision notes
+- Labelled diagram specifications and process-flow descriptions
+- Scene-by-scene animation storyboards
+- NEET-style MCQ sets with explanations
+- Practice mock tests with answer keys
+- Personalised study plans
+
+The diagram and animation modes currently generate specifications/storyboards as text. They do not yet render image files or playable videos. Actual media generation requires a separate compatible generation service and may have separate quotas.
+
 ## AI service
-The website connects to a Cloudflare Worker at `https://future-neet-ai.future-neet-ai-academy.workers.dev`, using a Workers AI binding and the multilingual `@cf/zai-org/glm-4.7-flash` model. No OpenAI API key, paid API, or Supabase is used. Cloudflare's free usage is quota-limited and capacity is not guaranteed; it is not unlimited.
+The website connects to a Cloudflare Worker at `https://future-neet-ai.future-neet-ai-academy.workers.dev`, using a Workers AI binding. Cloudflare free usage is quota-limited and capacity is not guaranteed; it is not unlimited. No OpenAI API key or Supabase is used by this project.
 
-## Project scope
-The academy roadmap includes an AI tutor, NCERT-aligned Biology/Physics/Chemistry learning, Class 11/Class 12/Dropper pathways, lesson and lecture modules, Smart Board, MCQ practice, tests, study plans and progress tools. Features are added in stages; do not assume every roadmap module is already live.
+## Roadmap
+The complete institute roadmap includes student/faculty/admin portals, Class 11/Class 12/Dropper pathways, syllabus tracking, batch and timetable tools, question banks, examinations, attendance and longitudinal performance analytics. These are planned modules; do not assume they are all live yet.
 
-## Deployment
-The frontend is hosted on GitHub Pages. The AI gateway source and Wrangler configuration are in `cloudflare-ai/`. The deployed Worker uses an AI binding and permits requests only from the GitHub Pages origin. Do not commit account credentials or secrets.
+## Deployment and safety
+The frontend is hosted on GitHub Pages. The AI gateway source and Wrangler configuration are in `cloudflare-ai/`. Never commit account credentials or API secrets. Do not store confidential student records in this public repository.
 
-## Accuracy and privacy
-AI answers can be wrong. Verify Biology against NCERT and check calculations and current exam information independently. Do not enter confidential or sensitive student information. The chat does not provide a secure student database.
+AI-generated educational content can be wrong. Verify against the current NCERT syllabus and official NTA materials.
