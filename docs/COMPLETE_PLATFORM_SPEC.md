@@ -42,10 +42,10 @@ A separate, integrated NEET learning platform inspired by the capabilities reque
 - Human academic review before AI-generated content or answer keys are published.
 
 ## Technical boundaries and rollout
-- GitHub remains source control and public static hosting; it is not a secure database, authentication service, private file store or live AI inference server.
+- GitHub is the only central repository requested for this project: source code, approved public course content, notes, diagrams, question banks, transcripts and video assets. No Supabase integration will be added. GitHub is source control and public static hosting, not a secure database, authentication service, private file store or live AI inference server.
 - Public GitHub may contain source code and approved public learning content only. Never commit student identities, passwords, private records, performance histories, API keys or service credentials.
-- A browser-only prototype can store demonstration progress locally on one device. It cannot provide secure multi-student accounts, cross-device lifetime records, attendance sync or real-time classrooms.
-- Production student accounts and synchronized lifetime records require a separate secure backend, authentication, database, storage, backup and access-control design. Do not connect or modify any existing Supabase project without a separate explicit instruction.
+- Student progress in the GitHub-only first version will be saved in the student's browser (local storage) and can be exported/imported as a JSON backup by the student. It will persist on that device/browser, but will not automatically synchronize across devices or provide secure multi-student accounts. Public GitHub may store only non-identifying shared content and aggregate/demo data.
+- If cross-device student accounts and synchronized lifetime analytics are required later, GitHub alone cannot safely provide them; that would require a separately approved secure service. Do not add Supabase or connect any existing database.
 - AI voice and video generation require a configured provider/API and budget. Never expose provider keys in frontend code.
 - Deploy modules incrementally and preserve all existing academy lesson pages.
 
