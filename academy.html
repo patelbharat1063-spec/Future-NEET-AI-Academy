@@ -89,6 +89,28 @@ async function requestLesson(kind){
 
 function renderPlans(){$("#planList").innerHTML=state.plans.length?state.plans.map((p,i)=>'<label class="item"><input type="checkbox" data-plan="'+i+'" '+(p.done?'checked':'')+'><span><b>'+p.subject+'</b> · '+esc(p.text)+'</span><button class="btn secondary" data-delete="'+i+'">Remove</button></label>').join(""):'<div class="empty">No study targets yet. Add your first target above.</div>';document.querySelectorAll("[data-plan]").forEach(c=>c.onchange=()=>{state.plans[+c.dataset.plan].done=c.checked;if(c.checked){let d=new Date().toISOString().slice(0,10);if(!state.days.includes(d))state.days.push(d)}save();renderPlans();totals()});document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{state.plans.splice(+b.dataset.delete,1);save();renderPlans()})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function loadAcademyQuestionsFromSupabase(){
+ try{
+  const base="https://laqbemctxffaglgkffms.supabase.co/rest/v1/neet_questions";
+  const label="Future NEET AI Academy — authored starter practice; teacher review recommended";
+  const params=new URLSearchParams({select:"subject,chapter_name,question,options,correct_index,explanation,topic_name,difficulty_level",source_label:"eq."+label,order:"subject.asc,chapter_name.asc"});
+  const response=await fetch(base+"?"+params.toString(),{headers:{apikey:"sb_publishable_ubNb3aq7BGNPUeYsr0V9Jg_SEW3wz6J",Authorization:"Bearer sb_publishable_ubNb3aq7BGNPUeYsr0V9Jg_SEW3wz6J"}});
+  if(!response.ok)throw new Error("Supabase question fetch failed: "+response.status);
+  const rows=await response.json();
+  const seen=new Set(chapterQuestions.map(q=>q.subject+"|"+q.chapter+"|"+q.q));
+  let added=0;
+  rows.forEach(row=>{
+   const key=row.subject+"|"+row.chapter_name+"|"+row.question;
+   if(seen.has(key))return;
+   seen.add(key);
+   chapterQuestions.push({subject:row.subject,chapter:row.chapter_name,q:row.question,o:row.options,a:row.correct_index,e:row.explanation||"",topic:row.topic_name||row.chapter_name,difficulty:({easy:"Easy",moderate:"Moderate",difficult:"Difficult"}[String(row.difficulty_level||"moderate").toLowerCase()]||"Moderate")});
+   added++;
+  });
+  renderQuizChapters();renderTestChapters();
+  console.info("Future NEET AI Academy: loaded "+rows.length+" Supabase questions; added "+added+" non-duplicate questions.");
+ }catch(error){console.warn("Supabase question bank unavailable; using bundled practice questions.",error)}
+}
 function renderQuizChapters(){let s=$("#quizSubject").value,chapters=curriculum[s].chapters.map(x=>x[0]);$("#quizChapter").innerHTML='<option value="all">All chapters</option>'+chapters.map(ch=>'<option value="'+esc(ch)+'">'+esc(ch)+'</option>').join("");renderQuizTopics()}
 function renderQuizTopics(){let s=$("#quizSubject").value,ch=$("#quizChapter").value,units=curriculum[s].chapters.filter(x=>ch==="all"||x[0]===ch),topics=[...new Set(units.flatMap(x=>x.slice(1)))];$("#quizTopic").innerHTML='<option value="all">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("")}
 const questionTopicMap={
@@ -276,4 +298,5 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset
 $("#classTrack").onchange=renderCourses;$("#syllabusSubject").onchange=renderTopics;$("#lessonSubject").onchange=renderLessonSelectors;$("#lessonChapter").onchange=renderLessonTopics;$("#teachLesson").onclick=()=>requestLesson("lesson");$("#makeLessonNotes").onclick=()=>requestLesson("notes");$("#completeLesson").onclick=()=>{let s=$("#lessonSubject").value,ch=curriculum[s].chapters[+$("#lessonChapter").value][0],t=$("#lessonTopic").value,key=s+"|"+ch+"|"+t;if(!state.done.includes(key))state.done.push(key);save();totals();renderTopics();$("#lessonStatus").textContent="Marked complete: "+t};$("#quizSubject").onchange=renderQuizChapters;$("#quizChapter").onchange=renderQuizTopics;$("#startQuiz").onclick=startQuiz;$("#testSubject").onchange=renderTestChapters;$("#beginTest").onclick=beginTimedTest;$("#startMock").onclick=startMock;$("#submitMock").onclick=()=>submitMockExam(false);
 $("#planForm").onsubmit=e=>{e.preventDefault();state.plans.push({text:$("#planInput").value.trim(),subject:$("#planSubject").value,done:false});$("#planInput").value="";save();renderPlans()};
 renderCourses();renderTopics();renderLessonSelectors();renderQuizChapters();renderTestChapters();renderPlans();totals();
+loadAcademyQuestionsFromSupabase();
 </script></body></html>
