@@ -14,11 +14,17 @@ https://patelbharat1063-spec.github.io/Future-NEET-AI-Academy/
 - NEET-style MCQ sets with explanations
 - Practice mock tests with answer keys
 - Personalised study plans
+- Student campus with subject course pathways, topic completion tracker, local progress dashboard and daily study targets
+- AI-powered lesson classroom that generates structured topic lessons and revision notes through the Cloudflare Worker
+- Starter MCQ practice sets with answer explanations and local score tracking
 
 Diagram mode now renders Mermaid flowcharts/concept maps visually when the AI returns valid Mermaid syntax. Lecture scripts and revision notes are generated as text. Animation mode still creates a written storyboard, not a playable animation or video. Actual image/video generation requires a separate compatible service and may have separate quotas.
 
 ## AI service
 The website connects to a Cloudflare Worker at `https://future-neet-ai.future-neet-ai-academy.workers.dev`, using a Workers AI binding. Cloudflare free usage is quota-limited and capacity is not guaranteed; it is not unlimited. No OpenAI API key or Supabase is used by this project.
+
+## Student campus status
+Open `academy.html` from the GitHub Pages site. The current foundation includes interactive course navigation, starter curriculum topic lists, a topic lesson generator, revision-note generation, topic completion, short starter MCQ sets, study targets and browser-local progress. The chapter lists and question bank are starter content, not yet a verified complete current NEET syllabus or full exam question bank. Progress uses this browser's local storage and does not sync between devices or students.
 
 ## Roadmap
 The complete institute roadmap includes student/faculty/admin portals, Class 11/Class 12/Dropper pathways, syllabus tracking, batch and timetable tools, question banks, examinations, attendance and longitudinal performance analytics. These are planned modules; do not assume they are all live yet.
