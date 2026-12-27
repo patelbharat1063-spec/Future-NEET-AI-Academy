@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08162f">
+<title>Future NEET AI Agent | AI Coaching</title>
+<style>
+:root{--navy:#08162f;--blue:#315efb;--cyan:#5ce1e6;--ink:#18233d;--muted:#64708a;--bg:#f3f6fc;--line:#e3e9f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:white;padding:13px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:white;text-decoration:none;font-weight:850}
+main{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:245px 1fr;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 28px #17274a0a}
+h1{font-size:26px;margin:0}.muted{color:var(--muted);font-size:13px}.side h3{margin:3px 0 12px}.agent{padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit;color:inherit}.agent.active{border-color:#9bb2ff;background:#eff3ff}.agent b{display:block}.agent small{color:var(--muted)}
+label{display:block;font-size:12px;font-weight:750;color:#45536d;margin:12px 0 5px}select,input,textarea,button{font:inherit}select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;min-height:42px}
+#status{margin:12px 0;padding:11px;border-radius:11px;background:#fff5df;color:#76591c;font-size:12px}#status.ready{background:#eaf7f0;color:#17613c}
+#chat{height:min(57vh,580px);min-height:350px;overflow:auto;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fafbfe}
+.msg{padding:11px 13px;border-radius:13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:96%}.user{background:#e8efff;margin-left:auto}.assistant{background:#eef7f3}.system{background:#fff5df;font-size:13px}
+form{display:flex;gap:9px;margin-top:12px}textarea{flex:1;resize:vertical;min-height:54px;max-height:150px;border:1px solid var(--line);border-radius:11px;padding:12px}button{border:0;border-radius:11px;padding:11px 16px;min-height:44px;background:var(--blue);color:white;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e9edf6;color:#24314d}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tools button{font-size:12px;padding:8px 10px;min-height:36px}.footnote{font-size:11px;color:var(--muted);margin-top:13px}.tiny{font-size:11px;color:var(--muted)}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.side h3{grid-column:1/-1}.agent{margin:0}.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.settings label{margin:5px 0}form{flex-direction:column}form button{width:100%}#chat{min-height:300px}}
+</style></head><body>
+<header><a href="./">← FUTURE NEET AI ACADEMY</a><b>✦ NEET AI MASTER AGENT</b></header>
+<main><aside class="panel side"><h3>Choose your AI professor</h3>
+<button class="agent active" data-subject="Biology"><b>🧬 Biology Professor</b><small>Botany • Zoology • NCERT</small></button>
+<button class="agent" data-subject="Physics"><b>⚛️ Physics Professor</b><small>Concepts • Numericals</small></button>
+<button class="agent" data-subject="Chemistry"><b>🧪 Chemistry Professor</b><small>Physical • Organic • Inorganic</small></button>
+<button class="agent" data-subject="NEET Exam Coach"><b>🎯 NEET Exam Coach</b><small>MCQs • Tests • Revision</small></button>
+<div class="settings" style="grid-column:1/-1">
+<div><label for="language">Response language</label><select id="language"><option>English</option><option>Hindi</option><option>Gujarati</option></select></div>
+<div><label for="level">Student level</label><select id="level"><option>Class 11</option><option>Class 12</option><option>Dropper</option></select></div>
+</div></aside>
+<section class="panel"><h1>Ask your NEET AI Professor</h1><div class="muted">A subject-specialist study companion for explanations, doubts, MCQs and revision.</div>
+<div id="status" role="status">AI service is not connected yet. Deploy the free-tier Cloudflare Worker and add its URL in <code>config.js</code>.</div>
+<div class="tools"><button class="secondary" data-prompt="Teach me this topic from NCERT step by step, with key points and a simple example: ">📖 Teach a topic</button><button class="secondary" data-prompt="Create 5 NEET-level MCQs on this topic, with four options and detailed explanations: ">✍️ Make MCQs</button><button class="secondary" data-prompt="Explain this difficult concept in simple language, then give me a quick revision summary: ">💡 Explain simply</button><button class="secondary" data-prompt="Give me a short chapter revision plan with high-yield concepts and practice tasks for: ">🗓️ Revision plan</button></div>
+<div id="chat" aria-live="polite"><div class="msg system">Welcome to Future NEET AI Academy. Choose a professor and ask a question. The professor will explain step by step, use NEET-level examples and distinguish established facts from uncertainty. Verify syllabus-specific details against the current NMC NEET syllabus and NCERT.</div></div>
+<form id="form"><textarea id="question" aria-label="Ask your NEET question" placeholder="Ask anything about Biology, Physics, Chemistry or NEET preparation…" required></textarea><button id="send">Send question</button></form>
+<div class="footnote">AI responses may contain errors. Check important facts, equations and answer keys against NCERT and trusted teaching material. Do not enter private student information. The service is subject to the host's free-tier quotas and availability. No ChatGPT subscription or personal API key is embedded in this public website.</div>
+</section></main>
+<script src="./ai-agent-config.js"></script><script>
+const statusEl=document.querySelector('#status'),chat=document.querySelector('#chat'),input=document.querySelector('#question'),send=document.querySelector('#send');
+let subject='Biology',history=[];
+function add(text,who='assistant'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.append(d);chat.scrollTop=chat.scrollHeight;return d}
+document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.agent').forEach(x=>x.classList.remove('active'));b.classList.add('active');subject=b.dataset.subject;add(subject+' Professor selected. Ask your question.','system')}));
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
+function endpoint(){return window.NEET_AI_CONFIG?.endpoint||''}
+if(endpoint()){statusEl.textContent='AI service endpoint configured. Ready to connect.';statusEl.classList.add('ready')}
+document.querySelector('#form').addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;const url=endpoint();if(!url){add('The AI service is not connected yet. The website interface is ready, but the Academy administrator must deploy the Cloudflare Worker and set its URL in ai-agent-config.js.','system');statusEl.textContent='Setup required: Cloudflare Worker endpoint missing.';return}
+input.value='';add(q,'user');const reply=add('Your professor is preparing an explanation…');send.disabled=true;
+const language=document.querySelector('#language').value,level=document.querySelector('#level').value;
+const system='You are the '+subject+' specialist professor of Future NEET AI Academy, an Indian NEET UG coaching institute. Teach a '+level+' student. Respond in '+language+'. Be accurate, patient and structured. Align with NCERT and the current NEET UG syllabus where applicable, but never fabricate quotations, page numbers or syllabus claims. Explain concepts step by step, define symbols and units in Physics, show balanced reactions and mechanisms carefully in Chemistry, and use correct terminology in Biology. For MCQs give exactly four options when requested, identify the correct answer and explain why distractors are wrong. If unsure, say so. Encourage checking official NCERT/NMC material.';
+try{const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:system},...history.slice(-8),{role:'user',content:q}]})});if(!res.ok){const t=await res.text();throw new Error('AI service returned '+res.status+': '+t.slice(0,250))}const data=await res.json();const answer=data.reply||data.response||data.choices?.[0]?.message?.content;if(!answer)throw new Error('The AI service returned an empty response.');reply.textContent=answer;history.push({role:'user',content:q},{role:'assistant',content:answer});statusEl.textContent='Connected · '+subject+' Professor';statusEl.classList.add('ready')}
+catch(err){reply.textContent='I could not reach the AI service. '+err.message+' Check the Worker deployment and endpoint configuration, then try again.';statusEl.textContent='Connection problem: check AI service configuration.';statusEl.classList.remove('ready')}
+finally{send.disabled=false;input.focus()}});
+</script></body></html>
