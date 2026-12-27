@@ -36,3 +36,7 @@ The complete institute roadmap includes student/faculty/admin portals, Class 11/
 The frontend is hosted on GitHub Pages. The AI gateway source and Wrangler configuration are in `cloudflare-ai/`. Never commit account credentials or API secrets. Do not store confidential student records in this public repository.
 
 AI-generated educational content can be wrong. Verify against the current NCERT syllabus and official NTA materials.
+
+
+## Supabase question-bank backup
+The authored starter questions from the student campus were imported into the existing **NEET Smart Board Biology** Supabase project, table `public.neet_questions`. The import processed 108 question records (56 Biology, 26 Physics, 26 Chemistry); 97 new rows were inserted and 11 were skipped because the table's unique key showed they already existed. Imported rows are labeled `Future NEET AI Academy — authored starter practice; teacher review recommended`, tagged as original practice, and marked pending academic review. This is a database backup/import; the GitHub Pages campus still uses its bundled question arrays and has not yet been switched to fetch questions from Supabase.
