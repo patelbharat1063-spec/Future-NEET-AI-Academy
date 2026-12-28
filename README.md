@@ -38,9 +38,6 @@ The frontend is hosted on GitHub Pages. The AI gateway source and Wrangler confi
 AI-generated educational content can be wrong. Verify against the current NCERT syllabus and official NTA materials.
 
 
-## Supabase question-bank backup
-The authored starter questions from the student campus were imported into the existing **NEET Smart Board Biology** Supabase project, table `public.neet_questions`. The original import processed 108 question records (56 Biology, 26 Physics, 26 Chemistry); 97 new rows were inserted and 11 were skipped because the table's unique key showed they already existed. Eight additional original practice questions (4 Physics, 4 Chemistry) were then added to both the bundled fallback bank and Supabase. The current Academy-labeled database totals are 105 rows: 54 Biology, 27 Chemistry and 24 Physics. Differences from the bundled bank reflect pre-existing duplicate records and the database uniqueness rule. Imported rows are labeled `Future NEET AI Academy — authored starter practice; teacher review recommended`, tagged as original practice, and marked pending academic review.
+## Data and backend
 
-
-## Live Supabase question loading
-The student campus requests the Future NEET AI Academy-labeled records from `public.neet_questions` at startup and merges non-duplicate rows into the bundled question bank. An RLS SELECT policy grants the `anon` role read access only to rows carrying the exact Academy source label; existing authenticated teacher/student policies and all other question rows remain unchanged. The publishable key is used client-side (not a service-role secret). SQL verification currently shows 54 Biology, 27 Chemistry and 24 Physics Academy-labeled rows. The bundled bank now contains at least 30 questions per subject, so the 90-question mock can start even if the Supabase request is unavailable. If the network request fails, the campus falls back to bundled questions. Browser/live page testing is still pending.
+The Academy does not use Supabase or any external database. The student campus uses its built-in question bank and stores progress locally in the student's browser. AI requests are routed through the existing Cloudflare Worker; its free usage is quota-limited.
