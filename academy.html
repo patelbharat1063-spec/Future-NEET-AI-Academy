@@ -46,14 +46,15 @@
 </main></div><div class="footer">Future NEET AI Academy · Verify learning content with the current NCERT syllabus and official NTA information.</div></div>
 <script src="./ai-agent-config.js"></script><script>
 const $=s=>document.querySelector(s);
-// Delegated navigation keeps campus tabs responsive if another feature fails.
-document.addEventListener("click",function(event){
- const button=event.target.closest("[data-view]");
- if(!button)return;
- const target=button.dataset.view;
+// One navigation function is shared by campus tabs and internal shortcuts.
+function show(target){
  if(!document.getElementById(target))return;
  document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===target));
- document.querySelectorAll("[data-view]").forEach(tab=>tab.classList.toggle("active",tab===button));
+ document.querySelectorAll("[data-view]").forEach(tab=>tab.classList.toggle("active",tab.dataset.view===target));
+}
+document.addEventListener("click",function(event){
+ const button=event.target.closest("[data-view]");
+ if(button)show(button.dataset.view);
 });
 
 const curriculum={
