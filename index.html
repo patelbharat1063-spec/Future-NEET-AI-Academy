@@ -12,6 +12,8 @@
 <footer class="foot">NEET UG learning support · Check the latest NCERT syllabus and official NTA notices. AI-generated content should be reviewed for accuracy.</footer></main>
 <script src="./ai-agent-config.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script>
 const $=s=>document.querySelector(s),messagesEl=$('#messages'),promptEl=$('#prompt');let mode='Explain',history=[];
+// Delegated mode navigation supports touch and mouse reliably.
+document.addEventListener("click",function(event){const tab=event.target.closest("[data-mode]");if(!tab)return;mode=tab.dataset.mode;document.querySelectorAll("[data-mode]").forEach(item=>item.classList.toggle("active",item===tab));const send=$("#send");if(send)send.textContent=mode==="Explain"?"Send ↑":"Generate ↗";if(promptEl)promptEl.placeholder=mode==="Explain"?"Ask your NEET doubt…":"What should I generate for you?";});
 const endpoint=window.NEET_AI_CONFIG?.endpoint||'https://future-neet-ai.future-neet-ai-academy.workers.dev';
 $('#status').textContent='Checking AI service…';$('#notice').style.display='block';fetch(endpoint+'/health').then(r=>{if(!r.ok)throw new Error('Health check failed');return r.json()}).then(()=>{$('#status').textContent='AI service reachable'}).catch(()=>{$('#status').textContent='AI service not verified';});
 const instructions={
