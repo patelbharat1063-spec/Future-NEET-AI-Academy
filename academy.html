@@ -46,6 +46,16 @@
 </main></div><div class="footer">Future NEET AI Academy · Verify learning content with the current NCERT syllabus and official NTA information.</div></div>
 <script src="./ai-agent-config.js"></script><script>
 const $=s=>document.querySelector(s);
+// Delegated navigation keeps campus tabs responsive if another feature fails.
+document.addEventListener("click",function(event){
+ const button=event.target.closest("[data-view]");
+ if(!button)return;
+ const target=button.dataset.view;
+ if(!document.getElementById(target))return;
+ document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===target));
+ document.querySelectorAll("[data-view]").forEach(tab=>tab.classList.toggle("active",tab===button));
+});
+
 const curriculum={
  Biology:{icon:"🧬",chapters:[["The Living World","What is living","Taxonomic categories","Taxonomical aids"],["Biological Classification","Five kingdom classification","Monera","Protista","Fungi","Viruses and lichens"],["Plant Kingdom","Algae","Bryophytes","Pteridophytes","Gymnosperms"],["Animal Kingdom","Basis of classification","Non-chordates","Chordates"],["Cell: The Unit of Life","Cell theory","Prokaryotic cell","Eukaryotic cell","Cell organelles"],["Biomolecules","Carbohydrates","Proteins","Lipids","Nucleic acids","Enzymes"],["Cell Cycle and Cell Division","Interphase","Mitosis","Meiosis"],["Human Physiology","Digestion and absorption","Breathing and exchange of gases","Body fluids and circulation","Excretory products and elimination","Locomotion and movement","Neural control and coordination","Chemical coordination"]]},
  Physics:{icon:"⚛️",chapters:[["Physics and Measurement","Units and dimensions","Errors and significant figures"],["Kinematics","Motion in a straight line","Motion in a plane","Projectile motion"],["Laws of Motion","Newton's laws","Friction","Circular motion"],["Work, Energy and Power","Work and kinetic energy","Potential energy","Power and collisions"],["Rotational Motion","Centre of mass","Torque","Angular momentum"],["Gravitation","Universal law","Satellites","Escape speed"],["Thermodynamics","Thermal properties","First law","Kinetic theory"],["Electrostatics","Electric charge and field","Potential and capacitance"]]},
@@ -57,7 +67,7 @@ const questions={
  Physics:[{q:"The SI unit of force is:",o:["Joule","Watt","Newton","Pascal"],a:2,e:"Force is measured in newtons: 1 N = 1 kg m s⁻²."},{q:"The slope of a velocity-time graph represents:",o:["Displacement","Acceleration","Momentum","Force"],a:1,e:"The slope is change in velocity divided by change in time, which is acceleration."},{q:"Which quantity is a scalar?",o:["Displacement","Velocity","Acceleration","Speed"],a:3,e:"Speed has magnitude only; the other listed quantities are vectors."}],
  Chemistry:[{q:"The number of particles in one mole is approximately:",o:["6.022 × 10²³","3.0 × 10⁸","9.8","1.6 × 10⁻¹⁹"],a:0,e:"One mole contains Avogadro's number, approximately 6.022 × 10²³ entities."},{q:"The pH of a neutral aqueous solution at 25°C is:",o:["0","5","7","14"],a:2,e:"At 25°C, a neutral solution has equal H⁺ and OH⁻ concentrations and pH 7."},{q:"Which type of bond involves sharing of electron pairs?",o:["Ionic","Covalent","Metallic only","Hydrogen"],a:1,e:"A covalent bond forms when atoms share one or more pairs of electrons."}]
 };
-let state=JSON.parse(localStorage.getItem("fneaCampus")||'{"done":[],"plans":[],"attempts":0,"correct":0,"days":[]}'),quiz={items:[],index:0,score:0,locked:false};
+let state;try{state=JSON.parse(localStorage.getItem("fneaCampus")||'{"done":[],"plans":[],"attempts":0,"correct":0,"days":[]}')}catch(error){state={done:[],plans:[],attempts:0,correct:0,days:[]};console.warn("Could not read saved campus progress; using a fresh local state.",error)}state.done=Array.isArray(state.done)?state.done:[];state.plans=Array.isArray(state.plans)?state.plans:[];state.days=Array.isArray(state.days)?state.days:[];let quiz={items:[],index:0,score:0,locked:false};
 let testRun=null,testTimer=null;
 function save(){localStorage.setItem("fneaCampus",JSON.stringify(state));$("#saveStatus").textContent="Saved on this device"}
 function allTopics(){return Object.entries(curriculum).flatMap(([s,v])=>v.chapters.flatMap(([ch,...topics])=>topics.map(t=>({s,ch,t})) ))}
