@@ -29,7 +29,7 @@
 <div class="notice">AI-generated lessons should be checked against current official NEET syllabus and NCERT text. The free AI service has usage limits.</div>
 </section>
 <section class="view" id="syllabus"><div class="tag">Topic completion</div><h2>Syllabus tracker</h2><p class="muted">Mark a topic complete after studying and revising it. Progress is saved on this device.</p><label class="muted">Subject </label><select class="field" id="syllabusSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select><div id="topicList"></div></section>
-<section class="view" id="practice"><div class="tag">Knowledge check</div><h2>Practice MCQs</h2><p class="muted">Practice from the combined Supabase and built-in question bank, with chapter, topic and difficulty filters.</p><div class="notice" id="questionBankStatus">Loading Supabase question bank…</div><div class="row"><label>Subject<br><select class="field" id="quizSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select></label><label>Chapter<br><select class="field" id="quizChapter"><option value="all">All chapters</option></select></label><label>Topic<br><select class="field" id="quizTopic"><option value="all">All topics</option></select></label><label>Difficulty<br><select class="field" id="quizDifficulty"><option value="all">All levels</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select></label><button class="btn" id="startQuiz">Start practice</button></div><div id="quizArea" class="topic" style="margin-top:14px"><p class="muted">Choose a subject and start a practice set.</p></div></section>
+<section class="view" id="practice"><div class="tag">Knowledge check</div><h2>Practice MCQs</h2><p class="muted">Practice from the built-in Academy question bank, with chapter, topic and difficulty filters.</p><div class="notice" id="questionBankStatus">Using the built-in question bank. No external database connection.</div><div class="row"><label>Subject<br><select class="field" id="quizSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select></label><label>Chapter<br><select class="field" id="quizChapter"><option value="all">All chapters</option></select></label><label>Topic<br><select class="field" id="quizTopic"><option value="all">All topics</option></select></label><label>Difficulty<br><select class="field" id="quizDifficulty"><option value="all">All levels</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select></label><button class="btn" id="startQuiz">Start practice</button></div><div id="quizArea" class="topic" style="margin-top:14px"><p class="muted">Choose a subject and start a practice set.</p></div></section>
 <section class="view" id="tests"><div class="tag">Assessment centre · beta</div><h2>Timed subject test</h2><p class="muted">Attempt a timed starter test with NEET-style marking: +4 correct, −1 incorrect, 0 unanswered.</p><div class="row"><label>Subject<br><select class="field" id="testSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option><option>All subjects</option></select></label><label>Chapter<br><select class="field" id="testChapter"><option value="all">All chapters</option></select></label><label>Time limit<br><select class="field" id="testDuration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label><button class="btn" id="beginTest">Start timed test</button></div><div class="stats"><div class="stat"><b id="testClock">05:00</b><span>Time remaining</span></div><div class="stat"><b id="testProgress">0/0</b><span>Questions answered</span></div><div class="stat"><b id="testScore">—</b><span>Live score</span></div><div class="stat"><b id="testState">Not started</b><span>Test status</span></div></div><div id="testArea" class="topic"><p class="muted">Choose a subject and start the test.</p></div><div class="notice">This is a chapter-wise starter test series, not a full NEET paper or official PYQ bank. Question counts vary by chapter; expand the bank before using it as a readiness measure.</div></section>
 <section class="view" id="mock">
 <div class="tag">Exam simulation · beta</div><h2>Grand NEET Mock</h2>
@@ -100,32 +100,7 @@ async function requestLesson(kind){
 function renderPlans(){$("#planList").innerHTML=state.plans.length?state.plans.map((p,i)=>'<label class="item"><input type="checkbox" data-plan="'+i+'" '+(p.done?'checked':'')+'><span><b>'+p.subject+'</b> · '+esc(p.text)+'</span><button class="btn secondary" data-delete="'+i+'">Remove</button></label>').join(""):'<div class="empty">No study targets yet. Add your first target above.</div>';document.querySelectorAll("[data-plan]").forEach(c=>c.onchange=()=>{state.plans[+c.dataset.plan].done=c.checked;if(c.checked){let d=new Date().toISOString().slice(0,10);if(!state.days.includes(d))state.days.push(d)}save();renderPlans();totals()});document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{state.plans.splice(+b.dataset.delete,1);save();renderPlans()})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-async function loadAcademyQuestionsFromSupabase(){
- try{
-  const base="https://laqbemctxffaglgkffms.supabase.co/rest/v1/neet_questions";
-  const label="Future NEET AI Academy — authored starter practice; teacher review recommended";
-  const params=new URLSearchParams({select:"subject,chapter_name,question,options,correct_index,explanation,topic_name,difficulty_level",source_label:"eq."+label,order:"subject.asc,chapter_name.asc"});
-  const response=await fetch(base+"?"+params.toString(),{headers:{apikey:"sb_publishable_ubNb3aq7BGNPUeYsr0V9Jg_SEW3wz6J",Authorization:"Bearer sb_publishable_ubNb3aq7BGNPUeYsr0V9Jg_SEW3wz6J"}});
-  if(!response.ok)throw new Error("Supabase question fetch failed: "+response.status);
-  const rows=await response.json();
-  const seen=new Set(chapterQuestions.map(q=>[q.subject,q.chapter,q.q].map(v=>String(v||"").trim()).join("|")));
-  let added=0;
-  rows.forEach(row=>{
-   if(!Array.isArray(row.options)||row.options.length!==4||!Number.isInteger(Number(row.correct_index))||Number(row.correct_index)<0||Number(row.correct_index)>3)return;
-   const key=[row.subject,row.chapter_name,row.question].map(v=>String(v||"").trim()).join("|");
-   if(seen.has(key))return;
-   seen.add(key);
-   chapterQuestions.push({subject:row.subject,chapter:row.chapter_name,q:row.question,o:row.options,a:Number(row.correct_index),e:row.explanation||"",topic:row.topic_name||row.chapter_name,difficulty:({easy:"Easy",moderate:"Moderate",difficult:"Difficult"}[String(row.difficulty_level||"moderate").toLowerCase()]||"Moderate")});
-   added++;
-  });
-  renderQuizChapters();renderTestChapters();renderQuestionBankStatus(rows.length,added,"connected");
-  console.info("Future NEET AI Academy: loaded "+rows.length+" Supabase questions; added "+added+" non-duplicate questions.");
- }catch(error){renderQuestionBankStatus(0,0,"offline");console.warn("Supabase question bank unavailable; using bundled practice questions.",error)}
-}
-function renderQuestionBankStatus(remote,added,status){
- const counts=["Biology","Physics","Chemistry"].map(s=>s+": "+chapterQuestions.filter(q=>q.subject===s).length+" chapter questions").join(" · ");
- const el=$("#questionBankStatus");if(el)el.textContent=(status==="connected"?"Supabase connected: "+remote+" records received ("+added+" new) · ":"Supabase unavailable; using built-in bank · ")+counts;
-}
+
 }
 function renderQuizChapters(){let s=$("#quizSubject").value,chapters=curriculum[s].chapters.map(x=>x[0]);$("#quizChapter").innerHTML='<option value="all">All chapters</option>'+chapters.map(ch=>'<option value="'+esc(ch)+'">'+esc(ch)+'</option>').join("");renderQuizTopics()}
 function renderQuizTopics(){let s=$("#quizSubject").value,ch=$("#quizChapter").value,topics=[...new Set(chapterQuestions.filter(q=>q.subject===s&&(ch==="all"||q.chapter===ch)).map(q=>q.topic||q.chapter).filter(Boolean))].sort();$("#quizTopic").innerHTML='<option value="all">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("")}
@@ -324,6 +299,5 @@ function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>show(b.dataset.goto));
 $("#classTrack").onchange=renderCourses;$("#syllabusSubject").onchange=renderTopics;$("#lessonSubject").onchange=renderLessonSelectors;$("#lessonChapter").onchange=renderLessonTopics;$("#teachLesson").onclick=()=>requestLesson("lesson");$("#makeLessonNotes").onclick=()=>requestLesson("notes");$("#completeLesson").onclick=()=>{let s=$("#lessonSubject").value,ch=curriculum[s].chapters[+$("#lessonChapter").value][0],t=$("#lessonTopic").value,key=s+"|"+ch+"|"+t;if(!state.done.includes(key))state.done.push(key);save();totals();renderTopics();$("#lessonStatus").textContent="Marked complete: "+t};$("#quizSubject").onchange=renderQuizChapters;$("#quizChapter").onchange=renderQuizTopics;$("#startQuiz").onclick=startQuiz;$("#testSubject").onchange=renderTestChapters;$("#beginTest").onclick=beginTimedTest;$("#startMock").onclick=startMock;$("#submitMock").onclick=()=>submitMockExam(false);
 $("#planForm").onsubmit=e=>{e.preventDefault();state.plans.push({text:$("#planInput").value.trim(),subject:$("#planSubject").value,done:false});$("#planInput").value="";save();renderPlans()};
-renderCourses();renderTopics();renderLessonSelectors();renderQuizChapters();renderTestChapters();renderPlans();totals();
-loadAcademyQuestionsFromSupabase();
+renderCourses();renderTopics();renderLessonSelectors();renderQuizChapters();renderTestChapters();renderPlans();totals(); 
 </script></body></html>
